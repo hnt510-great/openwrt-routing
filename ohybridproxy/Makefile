@@ -24,6 +24,11 @@ PKG_BUILD_PARALLEL:=1
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
 
+NATIVE_DEV_DEPENDS:=libubox-dev mdnsd-dev
+
+define Build/Install
+endef
+
 define Package/ohybridproxy
   SECTION:=net
   CATEGORY:=Network
@@ -40,7 +45,7 @@ endef
 
 define Package/ohybridproxy/install
 	$(INSTALL_DIR) $(1)/usr/sbin/
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/ohybridproxy $(1)/usr/sbin/
+	$(INSTALL_BIN) $(CMAKE_BINARY_DIR)/ohybridproxy $(1)/usr/sbin/
 	$(INSTALL_DIR) $(1)/etc/config/
 	$(INSTALL_DATA) ./files/ohybridproxy.config $(1)/etc/config/ohybridproxy
 	$(INSTALL_DIR) $(1)/etc/init.d/
@@ -67,7 +72,7 @@ endef
 
 define Package/zonestitcher/install
 	$(INSTALL_DIR) $(1)/usr/sbin/
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/zonestitcher $(1)/usr/sbin/
+	$(INSTALL_BIN) $(CMAKE_BINARY_DIR)/zonestitcher $(1)/usr/sbin/
 endef
 
 $(eval $(call BuildPackage,zonestitcher))

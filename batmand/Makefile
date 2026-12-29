@@ -36,9 +36,9 @@ define Package/batmand/description
 B.A.T.M.A.N. layer 3 routing daemon
 endef
 
-MAKE_FLAGS += \
+NATIVE_MAKE_FLAGS += \
 	REVISION="$(PKG_SOURCE_VERSION)" \
-	CC="$(TARGET_CC)" \
+	CC=gcc \
 	UNAME="Linux" \
 	batmand
 

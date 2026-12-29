@@ -16,6 +16,11 @@ PKG_LICENSE_FILES:=LICENSE
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
 
+NATIVE_DEV_DEPENDS:=libubox-dev libubus-dev libjson-c-dev
+
+define Build/Install
+endef
+
 # Spammy debug builds for now
 CMAKE_OPTIONS += -DL_LEVEL=7 \
 		 -DWITH_LIBUBOX=1
@@ -26,7 +31,7 @@ define Package/pimbd
   TITLE:=PIM BIDIR daemon
   URL:=https://github.com/Oryon/pimbd.git
   DEPENDS+=@IPV6
-  DEPENDS+=netifd
+  DEPENDS+=netifd +libubox +libubus +libjson-c
 endef
 
 define Package/pimbd/description
@@ -37,7 +42,7 @@ endef
 
 define Package/pimbd/install
 	$(INSTALL_DIR) $(1)/usr/sbin/
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/pimbd $(1)/usr/sbin/pimbd
+	$(INSTALL_BIN) $(CMAKE_BINARY_DIR)/pimbd $(1)/usr/sbin/pimbd
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/generic/pimbc.sh $(1)/usr/sbin/pimbc
 	ln -s pimbd $(1)/usr/sbin/pimb-ipc
 	$(INSTALL_DIR) $(1)/etc/init.d

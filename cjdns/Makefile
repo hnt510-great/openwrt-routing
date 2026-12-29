@@ -64,32 +64,19 @@ endef
 define Build/Configure
 endef
 
-PKG_DO_VARS:=CJDNS_RELEASE_VERSION=$(PKG_SOURCE_VERSION)
-
+PKG_CONFIG_DEPENDS+=CONFIG_KERNEL_SECCOMP_FILTER CONFIG_SSP_SUPPORT
+NATIVE_DEV_DEPENDS:=libnl-tiny-dev
+NATIVE_TOOL_DEPENDS:=node python3-six
+NATIVE_EXTRA_CFLAGS+=-Wno-error=array-bounds -Wno-error=stringop-overflow \
+	-Wno-error=stringop-overread -Wno-error=calloc-transposed-args
+NATIVE_EXTRA_ENV+=CJDNS_RELEASE_VERSION=$(PKG_VERSION) CJDNS_BUILD_TMPDIR=/work/src/tmp \
+	SSP_SUPPORT=$(CONFIG_SSP_SUPPORT) GYP_ADDITIONAL_ARGS="-f make-linux"
 ifneq ($(CONFIG_KERNEL_SECCOMP_FILTER),y)
-PKG_DO_VARS+= Seccomp_NO=1
-endif
-
-ifneq ($(CONFIG_USE_UCLIBC),)
-PKG_DO_VARS+= UCLIBC=1
+NATIVE_EXTRA_ENV+=Seccomp_NO=1
 endif
 
 define Build/Compile
-	$(INSTALL_DIR) $(PKG_BUILD_DIR)/tmp
-	(cd $(PKG_BUILD_DIR) && \
-	CROSS="true" \
-	CC="$(TARGET_CC_NOCACHE)" \
-	AR="$(TARGET_AR)" \
-	RANLIB="$(TARGET_RANLIB)" \
-	CFLAGS="$(TARGET_CFLAGS) -U_FORTIFY_SOURCE -Wno-error=array-bounds -Wno-error=stringop-overflow -Wno-error=stringop-overread -Wno-error=calloc-transposed-args" \
-	LDFLAGS="$(TARGET_LDFLAGS)" \
-	SYSTEM="linux" \
-	TARGET_ARCH="$(CONFIG_ARCH)" \
-	SSP_SUPPORT="$(CONFIG_SSP_SUPPORT)" \
-	GYP_ADDITIONAL_ARGS="-f make-linux" \
-	CJDNS_BUILD_TMPDIR="$(PKG_BUILD_DIR)/tmp" \
-	$(PKG_DO_VARS) \
-	exec ./do)
+	$(NATIVE_PKG_RUN) --script 'mkdir -p tmp; exec ./do'
 endef
 
 define Package/cjdns/install

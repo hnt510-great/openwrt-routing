@@ -31,8 +31,9 @@ define Package/babel-pinger/description
  upstream provider with a proper routing protocol.
 endef
 
-MAKE_FLAGS+= \
-	CFLAGS="$(TARGET_CFLAGS)" \
+define Build/Compile
+	$(NATIVE_PKG_RUN) --script 'exec make -j$(NATIVE_PKG_JOBS) CFLAGS="$$$$CFLAGS"'
+endef
 
 define Package/babel-pinger/install
 	$(INSTALL_DIR) $(1)/usr/sbin

@@ -27,6 +27,11 @@ CMAKE_BINARY_SUBDIR:=build
 include $(INCLUDE_DIR)/package.mk
 include $(INCLUDE_DIR)/cmake.mk
 
+NATIVE_DEV_DEPENDS:=libjson-c-dev
+
+define Build/Install
+endef
+
 define Package/prince
   SECTION:=net
   CATEGORY:=Network
@@ -48,18 +53,15 @@ endef
 
 define Package/prince/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/build/prince $(1)/usr/bin/prince
+	$(INSTALL_BIN) $(CMAKE_BINARY_DIR)/prince $(1)/usr/bin/prince
 
 	$(INSTALL_DIR) $(1)/usr/lib
-	$(INSTALL_DATA) $(PKG_BUILD_DIR)/build/libprince_oonf.so $(1)/usr/lib
-	$(INSTALL_DATA) $(PKG_BUILD_DIR)/build/libprince_olsr.so $(1)/usr/lib
+	$(INSTALL_DATA) $(CMAKE_BINARY_DIR)/libprince_oonf.so $(1)/usr/lib
+	$(INSTALL_DATA) $(CMAKE_BINARY_DIR)/libprince_olsr.so $(1)/usr/lib
 	
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./files/prince.init $(1)/etc/init.d/prince
 	$(INSTALL_DATA) ./files/prince.conf $(1)/etc/prince.conf
 endef
-
-CFLAGS += $(TARGET_CFLAGS) $(TARGET_CPPFLAGS)
-LDFLAGS += $(TARGET_LDFLAGS)
 
 $(eval $(call BuildPackage,prince))

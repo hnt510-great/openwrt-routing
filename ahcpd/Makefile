@@ -40,8 +40,9 @@ define Package/ahcpd/conffiles
 /etc/config/ahcpd
 endef
 
-MAKE_FLAGS += \
-	      EXTRA_DEFINES="$(TARGET_CFLAGS)"
+define Build/Compile
+	$(NATIVE_PKG_RUN) --script 'exec make -j$(NATIVE_PKG_JOBS) EXTRA_DEFINES="$$$$CFLAGS"'
+endef
 
 define Package/ahcpd/install
 	$(INSTALL_DIR) $(1)/usr/bin

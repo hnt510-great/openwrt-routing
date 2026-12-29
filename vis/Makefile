@@ -36,9 +36,9 @@ define Package/vis/description
 visualization server for B.A.T.M.A.N. layer 3
 endef
 
-MAKE_FLAGS += \
+NATIVE_MAKE_FLAGS += \
 	REVISION="$(PKG_SOURCE_VERSION)" \
-	CC="$(TARGET_CC)" \
+	CC=gcc \
 	vis
 
 define Package/vis/install

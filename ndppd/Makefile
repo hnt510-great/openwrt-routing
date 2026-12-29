@@ -48,13 +48,11 @@ define Package/ndppd/conffiles
 /etc/ndppd.conf
 endef
 
+NATIVE_EXTRA_CXXFLAGS+=-std=c++0x -fno-rtti
+
 define Build/Compile
-	$(MAKE) -C $(PKG_BUILD_DIR) \
-		CXX="$(TARGET_CXX)" \
-		CXXFLAGS="$(TARGET_CXXFLAGS) -std=c++0x -fno-rtti" \
-		LDFLAGS="$(TARGET_LDFLAGS)" \
-		LIBS="-lc" \
-		ndppd
+	$(NATIVE_PKG_RUN) --script 'exec make -j$(NATIVE_PKG_JOBS) CXX=g++ CXXFLAGS="$$$$CXXFLAGS" \
+		LDFLAGS="$$$$LDFLAGS" LIBS="-lc" ndppd'
 endef
 
 define Package/ndppd/install
